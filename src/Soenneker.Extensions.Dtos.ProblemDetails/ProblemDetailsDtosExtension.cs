@@ -1,3 +1,4 @@
+using System;
 ﻿using Soenneker.Dtos.ProblemDetails;
 using Soenneker.Dtos.Results.Operation;
 using System.Diagnostics.Contracts;
@@ -20,6 +21,8 @@ public static class ProblemDetailsDtosExtension
     [Pure]
     public static OperationResult ToOperationResult(this ProblemDetailsDto problem, HttpStatusCode? statusCode = null)
     {
+        ArgumentNullException.ThrowIfNull(problem);
+
         var result = new OperationResult { Problem = problem };
 
         if (statusCode == null)
